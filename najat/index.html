@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل نجاة | Najat</title>
+<meta name="description" content="حمّل تطبيق نجاة مجاناً: دليل وأدوات الطوارئ تعمل بدون إنترنت ولا شبكة اتصال، لأجهزة أندرويد.">
+<meta property="og:title" content="نجاة: دليل وأدوات الطوارئ بدون إنترنت">
+<meta property="og:description" content="استغاثة وموقع عبر البلوتوث، ودليل عربي للإسعافات والكوارث، وخريطة تعمل بدون اتصال. مجاني لأندرويد.">
+<meta property="og:image" content="https://hamdymahran.github.io/najat/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وواضح، صفحة يفتحها شخص قلق يريد التطبيق بسرعة
+   IDEA: لافتة طوارئ؛ زر التحميل هو العنصر الأوضح في الصفحة
+   PICTURE: أيقونة التطبيق كبيرة على حقل أحمر بلون الاستغاثة
+   COLOUR and TYPE: أحمر #e5322d مهيمن في الأعلى، أبيض، حبر #0e0f14، أزرق #1d3fd1 للروابط؛ Readex Pro وArchivo
+   LAYOUT: البطل الأحمر مع زر التحميل، ثم خطوات التثبيت، ثم المزايا والملاحظات */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c10);--ink:light-dark(#0e0f14,#eef0f7);--muted:light-dark(#545a6b,#a3aac0);--line:light-dark(#e3e5ec,#23263a);--soft:light-dark(#f5f6fa,#12141f);--red:#e5322d;--blue:light-dark(#1d3fd1,#7f98ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid #0e0f14;outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+.lat{font-family:"Archivo","Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate}
+.top{background:#0e0f14;color:#fff;padding:12px max(5vw,16px)}
+.top a{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.06em}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero p{font-size:clamp(18px,1.9vw,21px);max-width:44ch;margin:14px 0 0;color:#ffe3e2}
+.dl{display:inline-flex;align-items:center;gap:14px;margin-top:28px;background:#fff;color:#0e0f14;text-decoration:none;border-radius:16px;padding:14px 26px 14px 22px;font-weight:700;font-size:20px;min-height:64px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .2s}
+.dl:hover{transform:translateY(-2px)}
+.dl svg{width:30px;height:30px;color:var(--red)}
+.dl small{display:block;font-size:13px;font-weight:400;color:#545a6b}
+.meta{margin-top:14px;font-size:14px;color:#ffd0ce}
+.icon{justify-self:center;width:min(240px,60vw);aspect-ratio:1;border-radius:22%;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.steps li{counter-increment:s;background:var(--soft);border-radius:18px;padding:20px;padding-top:66px;position:relative}
+.steps li::before{content:counter(s);position:absolute;top:18px;inset-inline-start:20px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 17px "Archivo",sans-serif}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--muted);font-size:15.5px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feat{border-top:3px solid var(--red);padding-top:14px}
+.feat b{display:block;font-size:18px}
+.feat span{color:var(--muted);font-size:15.5px}
+.note{background:var(--soft);border-radius:18px;padding:22px;border-inline-start:5px solid #f2a900}
+.note ul{margin:8px 0 0;padding-inline-start:20px}
+.note li{margin:6px 0}
+.hash{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.icon{order:-1;width:140px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.dl{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="top"><a class="lat" href="../">HAMDY MAHRAN</a></div>
+
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>نجاة: دليل وأدوات الطوارئ بدون إنترنت</h1>
+      <p>حين تنقطع الشبكة والكهرباء، يرسل نجاة استغاثتك وموقعك للهواتف القريبة عبر البلوتوث، ويعطيك دليلاً عربياً للإسعافات الأولية والكوارث، وخريطة تعمل بدون اتصال.</p>
+      <a class="dl" href="najat-2.0.0.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span>تحميل مجاني لأندرويد<small>الإصدار 2.0.0 · 61.5 ميجا · ملف APK</small></span>
+      </a>
+      <div class="meta">يعمل على أندرويد 7 وأحدث، للجوال والتاب. حمّله الآن وأنت متصل، وثبّته على هواتف عائلتك.</div>
+    </div>
+    <img class="icon" src="icon.png" alt="أيقونة تطبيق نجاة">
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>طريقة التثبيت</h2>
+    <ol class="steps">
+      <li><b>حمّل الملف</b><span>اضغط زر التحميل من جوالك أو التاب.</span></li>
+      <li><b>افتحه</b><span>من الإشعار بعد التحميل، أو من تطبيق "الملفات" في مجلد التنزيلات.</span></li>
+      <li><b>اسمح بالتثبيت</b><span>إن ظهرت رسالة "غير مسموح من هذا المصدر"، اضغط الإعدادات وفعّل السماح ثم ارجع.</span></li>
+      <li><b>ثبّت ووافق</b><span>اضغط تثبيت. عند أول تشغيل وافق على أذونات الموقع والبلوتوث.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>ماذا يضم التطبيق</h2>
+    <div class="feats">
+      <div class="feat"><b>استغاثة بالضغط المطول</b><span>ترسل موقعك من الـ GPS لكل من حولك عليه نجاة، وتقفز بين الهواتف.</span></div>
+      <div class="feat"><b>مراسلة قريبة</b><span>رسائل عبر البلوتوث والواي فاي المباشر، بلا إنترنت ولا شريحة.</span></div>
+      <div class="feat"><b>أكثر من 70 دليلاً</b><span>الإنعاش، النزيف، الحروق، الانفجارات، الإشعاع، السيول، الصحراء، وغيرها.</span></div>
+      <div class="feat"><b>خريطة بدون اتصال</b><span>مدن وطرق السعودية والمنطقة مدمجة، مع حفظ نقاط التجمع والمستشفيات.</span></div>
+      <div class="feat"><b>إشارات للمنقذين</b><span>SOS بالكشاف أو بالشاشة، ومرسل شفرة مورس.</span></div>
+      <div class="feat"><b>بطاقة طبية</b><span>فصيلة الدم والحساسية والأدوية، محفوظة على جهازك فقط.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="note">
+      <b>قبل التثبيت</b>
+      <ul>
+        <li>المراسلة القريبة والاستغاثة تحتاجان خدمات Google Play، فلا تعملان على جوالات هواوي الحديثة. الدليل والخريطة والكشاف يعملون على كل الأجهزة.</li>
+        <li>الرسائل عامة وغير مشفرة، يراها كل من حولك ويستخدم التطبيق. لا ترسل معلومات خاصة.</li>
+        <li>المراسلة تعمل فقط حين يكون التطبيق مثبتاً عند من حولك، فشاركه مع عائلتك وجيرانك من الآن.</li>
+        <li>الدليل إرشادات عامة ولا يغني عن الطبيب. في الطوارئ اتصل بـ 997 أو 911.</li>
+        <li>عند نزول التطبيق على Google Play لاحقاً، قد تحتاج حذف هذه النسخة وتثبيت نسخة المتجر.</li>
+      </ul>
+      <p class="hash">بصمة الملف SHA-256: <span class="lat">d0111c52d10d433dba887606cbb896066a31a9653db2a612dadfbcbd97ba036f</span></p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:22px">
+  <div class="wrap">
+    <span>تصميم وتطوير <span class="lat">HAMDY MAHRAN</span></span>
+    <a href="privacy.html">سياسة الخصوصية</a>
+  </div>
+</footer>
+</body>
+</html>

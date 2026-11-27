@@ -142,6 +142,9 @@ footer a{color:#fff}
 .card p{color:var(--muted);font-size:15.5px;flex:1}
 .card .chips{justify-content:flex-start}
 .card .chip{background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink)}
+.dlrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.dlbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#e5322d;color:#fff;font-weight:700;text-decoration:none}
+.dlbtn:hover{filter:brightness(1.08)}
 .card .more{font-size:14px;font-weight:700;color:var(--c)}
 .card:first-child{grid-column:span 2}
 .card.sos{grid-column:1/-1;background:linear-gradient(135deg,color-mix(in srgb,#e5322d 10%,var(--bg)),var(--bg) 60%)}
@@ -177,7 +180,7 @@ footer a{color:#fff}
     <nav aria-label="أقسام الموقع">
       <a href="#work">الأعمال</a>
       <a href="#services">الخدمات</a>
-      <a href="#najat">تطبيق نجاة</a>
+      <a href="najat/">تحميل نجاة</a>
       <a href="#stack">التقنيات</a>
       <a href="#contact">تواصل</a>
     </nav>
@@ -271,7 +274,7 @@ footer a{color:#fff}
         <article class="card sos" id="najat">
           <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.7 12 21 12 21z"/><path d="M12 6.5v6M9 9.5h6"/></svg></span><span class="plat">أندرويد</span></div>
           <h3>نجاة: دليل وأدوات الطوارئ</h3><p>يرسل استغاثتك وموقعك للهواتف القريبة عبر البلوتوث حين تنقطع الشبكة، مع دليل عربي للإسعافات والكوارث وخريطة بدون اتصال.</p>
-          <div class="chips"><span class="chip">مجاني</span><span class="chip">بدون إنترنت</span></div><a class="more" href="najat/privacy.html">سياسة الخصوصية</a>
+          <div class="chips"><span class="chip">مجاني</span><span class="chip">بدون إنترنت</span></div><div class="dlrow"><a class="dlbtn" href="najat/">تحميل نجاة مجاناً</a><a class="more" href="najat/privacy.html">سياسة الخصوصية</a></div>
         </article>
       </div>
     </div>
