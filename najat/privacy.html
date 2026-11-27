@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة خصوصية نجاة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: وثيقة قانونية هادئة، أسود على أبيض
+   IDEA: مذكرة رسمية مرتبة
+   PICTURE: جدول البيانات والأذونات هو الصورة
+   COLOUR and TYPE: أبيض، حبر #0b0b10، أخضر #00a862 للروابط فقط؛ IBM Plex Sans Arabic
+   LAYOUT: عمود واحد بعرض قراءة مريح، روابط الأقسام في الأعلى */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--muted:light-dark(#4b5560,#9fb3a8);--line:light-dark(#d9e6df,#1d3a2b);--green:light-dark(#006b3f,#4fd393)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 0 8px}
+h2{font-size:22px;margin:36px 0 8px}
+p,li{margin:8px 0}
+a{color:var(--green)}
+a:focus-visible{outline:3px solid #00a862;outline-offset:2px}
+.meta{color:var(--muted);font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:20px 0;padding:14px 0;border-block:1px solid var(--line);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+.num{direction:ltr;unicode-bidi:isolate}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}td:first-child{font-weight:700}}
+</style>
+</head>
+<body>
+<main>
+  <p class="meta"><a href="../index.html">مؤسسة مطوري الانظمة لتقنية المعلومات</a></p>
+  <h1>سياسة الخصوصية لتطبيق نجاة</h1>
+  <p class="meta">آخر تحديث: 27 نوفمبر 2026</p>
+
+  <nav class="toc" aria-label="أقسام السياسة">
+    <a href="#summary">الخلاصة</a><a href="#data">البيانات</a><a href="#perms">الأذونات</a><a href="#share">المشاركة</a><a href="#delete">الحذف</a><a href="#kids">الأطفال</a><a href="#contact">التواصل</a>
+  </nav>
+
+  <h2 id="summary">الخلاصة</h2>
+  <p>نجاة تطبيق طوارئ يعمل بدون إنترنت. لا يطلب منك إنشاء حساب، ولا يملك خوادم، ولا يجمع إحصاءات أو إعلانات. كل ما تُدخله يُحفظ على هاتفك فقط. ما يغادر هاتفك هو الرسائل والاستغاثات التي ترسلها أنت بنفسك إلى الهواتف القريبة منك.</p>
+  <p>تطوّر التطبيق وتنشره مؤسسة مطوري الانظمة لتقنية المعلومات، سجل تجاري <span class="num">1117104631</span>، الرياض، المملكة العربية السعودية.</p>
+
+  <h2 id="data">البيانات التي يتعامل معها التطبيق</h2>
+  <table>
+    <thead><tr><th>البيانات</th><th>أين تُحفظ</th><th>لماذا</th></tr></thead>
+    <tbody>
+      <tr><td>الاسم الظاهر الذي تختاره</td><td>على هاتفك</td><td>يظهر للأجهزة القريبة مع رسائلك</td></tr>
+      <tr><td>الرسائل والاستغاثات</td><td>على هاتفك، وعلى الهواتف القريبة التي تصلها</td><td>المراسلة القريبة وقت الطوارئ</td></tr>
+      <tr><td>موقعك من الـ GPS</td><td>على هاتفك، ويُرفق بالاستغاثة فقط عندما ترسلها</td><td>عرضك على الخريطة، وإرشاد المنقذين إليك</td></tr>
+      <tr><td>النقاط المحفوظة على الخريطة</td><td>على هاتفك</td><td>حفظ البيت ونقاط التجمع والمستشفيات</td></tr>
+      <tr><td>البطاقة الطبية</td><td>على هاتفك فقط، ولا تُرسل أبداً</td><td>عرضها على المسعف بنفسك</td></tr>
+      <tr><td>معرّف عشوائي للجهاز</td><td>على هاتفك، ويُرسل مع رسائلك</td><td>منع تكرار الرسائل بين الأجهزة</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="perms">الأذونات ولماذا يطلبها التطبيق</h2>
+  <ul>
+    <li><b>الموقع:</b> لتحديد مكانك على الخريطة وإرفاقه بالاستغاثة، ولأن أندرويد يشترطه للبحث عن الأجهزة القريبة.</li>
+    <li><b>البلوتوث والأجهزة القريبة والواي فاي المباشر:</b> للاتصال بالهواتف القريبة وتبادل الرسائل بدون إنترنت.</li>
+    <li><b>الكشاف:</b> لتشغيل إشارة SOS الضوئية. لا يطلب التطبيق إذن الكاميرا ولا يلتقط صوراً.</li>
+    <li><b>الإنترنت:</b> لتحميل خريطة الشوارع فقط عندما تختار وضع "شوارع" وأنت متصل.</li>
+  </ul>
+  <p>يمكنك إلغاء أي إذن من إعدادات هاتفك في أي وقت. تتوقف الميزة المرتبطة به فقط.</p>
+
+  <h2 id="share">مع من تُشارك البيانات</h2>
+  <ul>
+    <li><b>الهواتف القريبة:</b> الرسائل والاستغاثات عامة وغير مشفرة. يراها كل من حولك ويستخدم نجاة، وقد تنتقل عبر عدة هواتف. لا ترسل معلومات خاصة أو حساسة.</li>
+    <li><b>خرائط OpenStreetMap:</b> عند استخدام وضع "شوارع"، يطلب هاتفك صور الخريطة من خوادم OpenStreetMap، فيصلها عنوان الإنترنت الخاص بك كأي موقع تتصفحه. تخضع لسياسة خصوصية مؤسسة OpenStreetMap.</li>
+    <li><b>لا أحد غيرهم:</b> لا نبيع البيانات، ولا نشاركها مع معلنين، ولا تصلنا نحن أصلاً.</li>
+  </ul>
+
+  <h2 id="delete">الاحتفاظ والحذف</h2>
+  <p>تبقى البيانات على هاتفك حتى تحذفها. تحذف الرسائل من "المراسلة" ثم "الأجهزة والتشخيص" ثم "حذف الرسائل المحفوظة"، والنقاط من قائمة النقاط في الخريطة، والبطاقة الطبية بتفريغ حقولها. حذف التطبيق يحذف كل بياناته من هاتفك. لا نستطيع حذف الرسائل التي وصلت بالفعل إلى هواتف أشخاص آخرين.</p>
+
+  <h2 id="kids">الأطفال</h2>
+  <p>التطبيق موجّه للعامة وليس للأطفال تحديداً، ولا يجمع بيانات عن أي شخص.</p>
+
+  <h2>تنبيه طبي</h2>
+  <p>محتوى الدليل إرشادات عامة للطوارئ مبنية على توصيات جهات الإسعاف الدولية، ولا يغني عن الطبيب أو عن دورة إسعافات أولية معتمدة أو عن تعليمات الجهات الرسمية. في الحالات الطارئة اتصل بالرقم 997 أو 911.</p>
+
+  <h2>التغييرات على هذه السياسة</h2>
+  <p>إذا تغيّرت السياسة نحدّث هذه الصفحة وتاريخ آخر تحديث في أعلاها.</p>
+
+  <h2 id="contact">التواصل</h2>
+  <p>مؤسسة مطوري الانظمة لتقنية المعلومات<br>حي الفيحاء، شارع أبي بكر الظفري، الرويضة، منطقة الرياض، المملكة العربية السعودية<br>الجوال وواتساب: <span class="num">+966 55 291 6108</span></p>
+</main>
+</body>
+</html>
