@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamdy Mahran | Systems developer, Riyadh</title>
+<meta name="description" content="Hamdy Mahran, systems developer in Riyadh: pharmacy and point-of-sale systems, Odoo modules for Saudi e-invoicing and Rasd, and Android apps.">
+<link rel="alternate" hreflang="ar" href="https://hamdymahran.github.io/">
+<link rel="alternate" hreflang="en" href="https://hamdymahran.github.io/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: واثق ومباشر، مطوّر يبني أنظمة تعمل في محلات حقيقية كل يوم
+   IDEA: إيصال نقطة البيع الحراري؛ سيرته تُطبع كفاتورة: كل منتج بند، والخبرة هي المجموع، ورمز QR في الأسفل
+   PICTURE: إيصال طويل يخرج من فتحة طابعة على حقل كوبالت يمتد لحافة الشاشة
+   COLOUR and TYPE: كوبالت #1d3fd1 مهيمن، أبيض، حبر #0e0f14، أحمر إشارة #e5322d للمسة واحدة؛ Archivo للاسم اللاتيني وReadex Pro للعربي
+   LAYOUT: الاسم ضخم في الحقل الأزرق مع الإيصال بجانبه، ثم المنتجات بجدول مسطّر، ثم الخبرة والخدمات والتواصل */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#090b12);--ink:light-dark(#0e0f14,#eef0f7);--muted:light-dark(#545a6b,#a3aac0);
+--cobalt:#1d3fd1;--cobalt-deep:light-dark(#14298f,#0d1a5e);--paper:#fbfbf8;--red:#e5322d;
+--line:light-dark(#e3e5ec,#22273a);--soft:light-dark(#f3f5fb,#111527)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.lat{font-family:"Archivo","Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.lead{font-size:clamp(18px,1.8vw,20px);color:var(--muted);max-width:60ch;margin-top:14px}
+
+/* الشريط العلوي */
+header{position:sticky;top:0;z-index:10;background:var(--cobalt);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.mark{font-weight:900;font-size:18px;letter-spacing:.06em;text-decoration:none}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:#dfe5ff}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* البطل */
+.hero{background:var(--cobalt);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .name{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(56px,10.5vw,152px);line-height:.86;letter-spacing:-.02em;direction:ltr;text-align:left;margin:0}
+.hero .ar{font-size:clamp(22px,2.4vw,30px);font-weight:700;margin-top:22px}
+.hero .role{font-size:clamp(17px,1.7vw,20px);color:#dfe5ff;max-width:52ch;margin-top:10px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.solid{background:#fff;color:var(--cobalt)}
+.btn:hover{transform:translateY(-1px)}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+
+/* الإيصال */
+.printer{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.slot{height:18px;background:var(--cobalt-deep);border-radius:10px 10px 0 0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.receipt{background:var(--paper);color:#16171c;padding:22px 22px 30px;font-size:14.5px;line-height:1.6;position:relative;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;
+ mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;
+ animation:print 1.6s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.receipt{animation:none}}
+.receipt .c{text-align:center}
+.receipt .t{font-weight:700;font-size:16px}
+.receipt .dash{border-top:2px dashed #b9bcc6;margin:10px 0}
+.receipt .row{display:flex;justify-content:space-between;gap:12px}
+.receipt .row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.receipt .tot{font-weight:700;font-size:17px}
+.qr{display:block;width:96px;height:96px;margin:12px auto 4px}
+
+/* شريط الأرقام */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:22px max(2vw,14px);border-inline-start:1px solid var(--line)}
+.stats div:first-child{border-inline-start:0}
+.stats b{display:block;font-family:"Archivo","Readex Pro",sans-serif;font-size:clamp(30px,3.4vw,44px);font-weight:900;line-height:1}
+.stats span{color:var(--muted);font-size:15px}
+
+/* المنتجات */
+.products{margin-top:34px;border-top:2px solid var(--ink)}
+.prod{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,240px);gap:20px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.prod .k{font-size:14px;color:var(--muted)}
+.prod h3{margin-bottom:6px}
+.prod p{color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.chip.r{background:var(--red);color:#fff}
+
+/* الخبرة والخدمات */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.soft{background:var(--soft)}
+.svc{list-style:none;margin:22px 0 0;padding:0}
+.svc li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.svc li svg{width:24px;height:24px;margin-top:4px}
+.svc b{display:block}
+.svc span{color:var(--muted);font-size:15.5px}
+.quote{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.45;margin-top:22px}
+.quote small{display:block;font-size:16px;font-weight:400;color:var(--muted);margin-top:12px;line-height:1.7}
+
+/* المنشأة والتواصل */
+.org{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:24px;border-top:1px solid var(--line)}
+.org div{padding:16px 0;border-bottom:1px solid var(--line);padding-inline-end:16px}
+.org span{display:block;color:var(--muted);font-size:14px}
+.org b{font-weight:500}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(34px,5vw,60px)}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:14px;text-decoration:none;min-height:60px}
+.links a:hover{background:color-mix(in srgb,var(--bg) 8%,transparent)}
+.links small{opacity:.7}
+footer{background:var(--cobalt);color:#dfe5ff;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:#fff}
+
+@media(max-width:900px){
+ .hero .wrap,.split,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .printer{max-width:420px;width:100%}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
+ .org{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .prod{grid-template-columns:90px minmax(0,1fr)}.prod .chips{grid-column:2;justify-content:flex-start}
+}
+@media(max-width:600px){
+ nav{margin-inline-start:0;width:100%}nav a{padding:8px 10px;font-size:14px}
+ .prod{grid-template-columns:minmax(0,1fr);gap:8px}.prod .chips{grid-column:1}
+ .org{grid-template-columns:minmax(0,1fr)}
+ .hero .name{text-align:left}
+}
+
+/* بطاقات المنتجات بألوان المنصات */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.card{--c:#1d3fd1;position:relative;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.card::after{content:"";position:absolute;inset:auto -40% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--c);opacity:.08;transition:opacity .25s,transform .4s}
+.card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 18px 40px -20px var(--c)}
+.card:hover::after{opacity:.16;transform:scale(1.3)}
+.card.win{--c:#1d3fd1}.card.odoo{--c:#8e4a7e}.card.and{--c:#1f9d5c}.card.sos{--c:#e5322d}
+.card .top{display:flex;align-items:center;justify-content:space-between}
+.card .ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--c);color:#fff}
+.card .ico svg{width:28px;height:28px}
+.card .plat{font-size:13px;font-weight:700;color:var(--c)}
+.card p{color:var(--muted);font-size:15.5px;flex:1}
+.card .chips{justify-content:flex-start}
+.card .chip{background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink)}
+.dlrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.dlbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#e5322d;color:#fff;font-weight:700;text-decoration:none}
+.dlbtn:hover{filter:brightness(1.08)}
+.card .more{font-size:14px;font-weight:700;color:var(--c)}
+.card:first-child{grid-column:span 2}
+.card.sos{grid-column:1/-1;background:linear-gradient(135deg,color-mix(in srgb,#e5322d 10%,var(--bg)),var(--bg) 60%)}
+/* التقنيات */
+.stack{background:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.tile{background:var(--bg);border-radius:16px;padding:18px;border-top:4px solid var(--c);transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile b{display:block;font-size:19px;color:var(--c)}
+.tile span{color:var(--muted);font-size:14.5px}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px 0 0;padding:0}
+.steps li{counter-increment:s;padding-top:58px;position:relative}
+.steps li::before{content:counter(s);position:absolute;top:0;inset-inline-start:0;width:44px;height:44px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font:900 18px "Archivo",sans-serif}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:22px;inset-inline-start:54px;inset-inline-end:0;height:2px;background:repeating-linear-gradient(90deg,var(--cobalt) 0 8px,transparent 8px 14px);opacity:.5}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--muted);font-size:15px}
+/* ظهور الأقسام عند التمرير */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s,transform .25s,border-color .25s,box-shadow .25s}
+.hero>.wrap{z-index:1}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.tile{transition:none}}
+/* لمسة حيوية في البطل */
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#3d63ff 0,transparent 65%);top:-160px;left:-120px;opacity:.7;pointer-events:none}
+.hero::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(229,50,45,.45) 0,transparent 65%);bottom:-140px;right:30%;pointer-events:none}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
+@media(max-width:600px){.cards,.tiles,.steps{grid-template-columns:minmax(0,1fr)}.card:first-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="mark lat" href="#top">HAMDY MAHRAN</a>
+    <nav aria-label="Site sections">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="../najat/en.html">Get Najat</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+      <a href="../" lang="ar" hreflang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero band" style="padding-bottom:0">
+    <div class="grid-lines" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <div style="padding-bottom:clamp(40px,6vw,88px)">
+        <p class="name">HAMDY<br>MAHRAN</p>
+        <h1 class="ar">Hamdy Mahran, systems developer in Riyadh</h1>
+        <p class="role">I build pharmacy and point-of-sale systems, and Odoo modules that comply with Saudi e-invoicing and the Rasd drug-tracking platform, backed by ten years of working inside pharmacies.</p>
+        <div class="cta">
+          <a class="btn solid" href="https://wa.me/966552916108">Message me on WhatsApp</a>
+          <a class="btn" href="#work">See the work</a>
+        </div>
+      </div>
+
+      <div class="printer" aria-label="Receipt summarising work and experience">
+        <div class="slot" aria-hidden="true"></div>
+        <div class="receipt">
+          <div class="c t lat">HAMDY MAHRAN</div>
+          <div class="c">Systems developer · Riyadh</div>
+          <div class="dash"></div>
+          <div class="row"><span>Pharmacy system for Windows</span><span>1</span></div>
+          <div class="row"><span>Odoo modules, versions 12 to 20</span><span>7+</span></div>
+          <div class="row"><span>Android POS for restaurants</span><span>1</span></div>
+          <div class="row"><span>Najat emergency app</span><span>1</span></div>
+          <div class="row"><span>Pharmacy stocktaking</span><span>Service</span></div>
+          <div class="dash"></div>
+          <div class="row"><span>Pharmacy experience</span><span>10 years</span></div>
+          <div class="row"><span>Running my own business</span><span>8 years</span></div>
+          <div class="dash"></div>
+          <div class="row tot"><span>Total</span><span>Systems in daily use</span></div>
+          <svg class="qr" viewBox="0 0 29 29" aria-hidden="true" shape-rendering="crispEdges"><g id="qr" fill="#16171c"></g></svg>
+          <div class="c" style="font-size:12px;color:#6b6f7a">E-invoicing compliant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats wrap" aria-label="Key numbers">
+    <div><b>10</b><span>years inside pharmacies</span></div>
+    <div><b>8</b><span>years running a business</span></div>
+    <div><b class="lat">12–20</b><span>Odoo versions supported</span></div>
+    <div><b>3</b><span>platforms: Windows, Odoo, Android</span></div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2>What I build</h2>
+      <p class="lead">Software that started from problems I saw myself behind the pharmacy counter and in restaurants and shops, built to meet Saudi regulatory requirements.</p>
+      <div class="cards">
+        <article class="card win">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5l-7 7a4.95 4.95 0 007 7l7-7a4.95 4.95 0 00-7-7z"/><path d="M7 7l7 7"/></svg></span><span class="plat">Windows</span></div>
+          <h3>System Developers pharmacy suite</h3><p>Point of sale and inventory for pharmacies and grocery stores, across several machines on a local network, with detailed permissions and copy protection.</p>
+          <div class="chips"><span class="chip">Rasd</span><span class="chip">Wasfaty</span><span class="chip">E-invoicing</span></div>
+        </article>
+        <article class="card odoo">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 12h8M9 16h8M9 8h3"/></svg></span><span class="plat">Odoo</span></div>
+          <h3>Saudi VAT invoice</h3><p>Tax invoices that meet the requirements of the Zakat, Tax and Customs Authority, for Odoo 12 to 20.</p>
+          <div class="chips"><span class="chip">ZATCA</span></div>
+        </article>
+        <article class="card odoo">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3v10H3zM8 7h1v10H8zM11 7h3v10h-3zM16 7h1v10h-1zM19 7h2v10h-2z"/></svg></span><span class="plat">Odoo</span></div>
+          <h3>Pharmacy POS with Rasd integration</h3><p>Lots and expiry dates, prescriptions, controlled medicines, and drug track-and-trace through Rasd.</p>
+          <div class="chips"><span class="chip">Rasd</span><span class="chip">Pharmacies</span></div>
+        </article>
+        <article class="card odoo">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-2-2-6-2-7 1-1 3 1 6 1.5 9 .4 2.5 1 5 2.5 5s1.5-4 3-4 1.5 4 3 4 2.1-2.5 2.5-5c.5-3 2.5-6 1.5-9-1-3-5-3-7-1z"/></svg></span><span class="plat">Odoo</span></div>
+          <h3>Dental clinic and X-ray</h3><p>Dental clinic management and X-ray images inside Odoo.</p>
+          <div class="chips"><span class="chip">Clinics</span></div>
+        </article>
+        <article class="card odoo">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><span class="plat">Odoo</span></div>
+          <h3>Arabic AI assistant and MCP connector</h3><p>An Arabic-speaking assistant inside Odoo, and a connector that links Odoo to AI assistants.</p>
+          <div class="chips"><span class="chip">AI</span></div>
+        </article>
+        <article class="card odoo">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="plat">Odoo</span></div>
+          <h3>POS quick pay</h3><p>Cash or card payment with a single key, with direct receipt printing.</p>
+          <div class="chips"><span class="chip">Free</span></div>
+        </article>
+        <article class="card and">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 9h4M7 12h6"/></svg></span><span class="plat">Android</span></div>
+          <h3>Restaurant POS for tablets</h3><p>Works offline and prints directly over USB, Bluetooth and Wi-Fi.</p>
+          <div class="chips"><span class="chip">Offline</span><span class="chip">ZATCA</span></div>
+        </article>
+        <article class="card sos" id="najat">
+          <div class="top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.7 12 21 12 21z"/><path d="M12 6.5v6M9 9.5h6"/></svg></span><span class="plat">Android</span></div>
+          <h3>Najat: emergency guide and tools</h3><p>Sends your SOS and location to nearby phones over Bluetooth when the network is down, with a first-aid and disaster guide in seven languages and an offline world map.</p>
+          <div class="chips"><span class="chip">Free</span><span class="chip">Offline</span><span class="chip">7 languages</span></div><div class="dlrow"><a class="dlbtn" href="../najat/en.html">Download Najat free</a><a class="more" href="../najat/privacy-en.html">Privacy policy</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="services">
+    <div class="wrap split">
+      <div>
+        <h2>Services</h2>
+        <ul class="svc">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>Odoo implementation and customisation</b><span>Installation, migration, Arabic localisation and modules for your business.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>E-invoicing, Rasd and Wasfaty integration</b><span>Getting your systems ready for Saudi government requirements.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>Pharmacy stocktaking</b><span>Accurate stock and expiry counts by someone who has worked in the sector.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>Android apps with Flutter</b><span>Apps that work offline and talk to printers and devices.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>Server administration and security</b><span>Running your systems on your own servers and keeping them safe.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Why me</h2>
+        <p class="quote">I worked in pharmacies for ten years before writing a single line of code for them, so I know what a pharmacist needs when the queue is long.
+          <small>I have run my own business for eight years, so I understand accounting, tax and inventory from the owner's side, not just the programmer's. I share what I learn about cybersecurity and accounting systems on my YouTube channel.</small>
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="band stack" id="stack">
+    <div class="wrap">
+      <h2>What I work with</h2>
+      <div class="tiles">
+        <div class="tile" style="--c:#3776ab"><b class="lat">Python</b><span>Odoo and servers</span></div>
+        <div class="tile" style="--c:#8e4a7e"><b class="lat">Odoo 12–20</b><span>Modules and customisation</span></div>
+        <div class="tile" style="--c:#02a9e8"><b class="lat">Flutter</b><span>Android apps</span></div>
+        <div class="tile" style="--c:#336791"><b class="lat">PostgreSQL</b><span>Databases</span></div>
+        <div class="tile" style="--c:#1d3fd1"><b class="lat">Windows · .NET</b><span>Desktop systems</span></div>
+        <div class="tile" style="--c:#2fa36b"><b class="lat">SQLite</b><span>Offline storage</span></div>
+        <div class="tile" style="--c:#e5322d"><b class="lat">ZATCA</b><span>E-invoicing</span></div>
+        <div class="tile" style="--c:#f2a900"><b class="lat">Linux · Nginx</b><span>Hosting and security</span></div>
+      </div>
+      <h2 style="margin-top:clamp(48px,6vw,80px)">How we work together</h2>
+      <ol class="steps">
+        <li><b>Understand your business</b><span>A short session to learn how you work and which regulations apply.</span></li>
+        <li><b>Design the solution</b><span>We pick the right platform, and you get a clear scope and timeline.</span></li>
+        <li><b>Build and test</b><span>Test versions you can see and comment on as we go.</span></li>
+        <li><b>Launch and support</b><span>Installation, training and updates after go-live.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Got a project? Let's build it.</h2>
+        <p class="lead" style="color:inherit;opacity:.75">Tell me about your business and what you need, and I'll suggest the right solution.</p>
+      </div>
+      <div class="links">
+        <a href="https://wa.me/966552916108"><span>WhatsApp and phone</span><small class="lat">+966 55 291 6108</small></a>
+        <a href="https://github.com/hamdymahran"><span>GitHub</span><small class="lat">github.com/hamdymahran</small></a>
+        <a href="https://www.youtube.com/results?search_query=Hamdy+Mahran"><span>YouTube channel</span><small class="lat">Hamdy Mahran</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">
+    <span>© <span class="lat">2026 HAMDY MAHRAN</span> · Designed and built in Riyadh</span>
+    <a href="../najat/privacy-en.html">Najat privacy policy</a>
+  </div>
+</footer>
+
+<script>
+{
+  // نمط زخرفي يشبه رمز QR في الإيصال (ليس رمزاً حقيقياً)
+  const g = document.getElementById('qr');
+  const n = 29, cells = [];
+  let s = 1117104631;
+  const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const finder = (x, y) => {
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {
+      const edge = i === 0 || i === 6 || j === 0 || j === 6;
+      const core = i >= 2 && i <= 4 && j >= 2 && j <= 4;
+      if (edge || core) cells.push([x + i, y + j]);
+    }
+  };
+  const inFinder = (x, y) => (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+  for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) if (!inFinder(x, y) && rnd() > 0.52) cells.push([x, y]);
+  g.innerHTML = cells.map(([x, y]) => `<rect x="${x}" y="${y}" width="1" height="1"/>`).join('');
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.card,.tile,.steps li,.svc li').forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; ro.observe(el); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najat privacy policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: وثيقة قانونية هادئة، أسود على أبيض
+   IDEA: مذكرة رسمية مرتبة
+   PICTURE: جدول البيانات والأذونات هو الصورة
+   COLOUR and TYPE: أبيض، حبر #0b0b10، أخضر #00a862 للروابط فقط؛ IBM Plex Sans Arabic
+   LAYOUT: عمود واحد بعرض قراءة مريح، روابط الأقسام في الأعلى */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--muted:light-dark(#4b5560,#9fb3a8);--line:light-dark(#d9e6df,#1d3a2b);--green:light-dark(#006b3f,#4fd393)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 0 8px}
+h2{font-size:22px;margin:36px 0 8px}
+p,li{margin:8px 0}
+a{color:var(--green)}
+a:focus-visible{outline:3px solid #00a862;outline-offset:2px}
+.meta{color:var(--muted);font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:20px 0;padding:14px 0;border-block:1px solid var(--line);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+.num{direction:ltr;unicode-bidi:isolate}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}td:first-child{font-weight:700}}
+</style>
+</head>
+<body>
+<main>
+  <p class="meta"><a href="../en/">System Developers Information Technology Est.</a> · <a href="privacy.html" lang="ar" hreflang="ar">العربية</a></p>
+  <h1>Najat privacy policy</h1>
+  <p class="meta">Last updated: 27 November 2026</p>
+
+  <nav class="toc" aria-label="Policy sections">
+    <a href="#summary">Summary</a><a href="#data">Data</a><a href="#perms">Permissions</a><a href="#share">Sharing</a><a href="#delete">Deletion</a><a href="#kids">Children</a><a href="#contact">Contact</a>
+  </nav>
+
+  <h2 id="summary">Summary</h2>
+  <p>Najat is an emergency app that works without the internet. It does not ask you to create an account, has no servers, and collects no analytics or ads. Everything you enter is stored on your phone only. The only things that leave your phone are the messages and SOS alerts you choose to send to phones near you.</p>
+  <p>The app is developed and published by System Developers Information Technology Est. (مؤسسة مطوري الانظمة لتقنية المعلومات), commercial registration <span class="num">1117104631</span>, Riyadh, Saudi Arabia.</p>
+
+  <h2 id="data">Data the app handles</h2>
+  <table>
+    <thead><tr><th>Data</th><th>Where it is stored</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>The display name you choose</td><td>On your phone</td><td>Shown to nearby devices with your messages</td></tr>
+      <tr><td>Messages and SOS alerts</td><td>On your phone, and on the nearby phones they reach</td><td>Nearby messaging during emergencies</td></tr>
+      <tr><td>Your GPS location</td><td>On your phone; attached to an SOS only when you send one</td><td>Showing you on the map and guiding rescuers to you</td></tr>
+      <tr><td>Places saved on the map</td><td>On your phone</td><td>Saving home, meeting points and hospitals</td></tr>
+      <tr><td>Medical card</td><td>On your phone only; never sent</td><td>Showing it to a first responder yourself</td></tr>
+      <tr><td>Language and country choice</td><td>On your phone</td><td>Showing the app in your language with your country's emergency numbers</td></tr>
+      <tr><td>A random device ID</td><td>On your phone, and sent with your messages</td><td>Preventing duplicate messages between devices</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="perms">Permissions and why the app asks for them</h2>
+  <ul>
+    <li><b>Location:</b> to show where you are on the map and attach it to an SOS, and because Android requires it to scan for nearby devices.</li>
+    <li><b>Bluetooth, nearby devices and Wi-Fi Direct:</b> to connect to nearby phones and exchange messages without the internet.</li>
+    <li><b>Flashlight:</b> to flash the SOS light signal. The app does not ask for camera access and takes no photos.</li>
+    <li><b>Internet:</b> only to load street map tiles when you choose "Streets" mode while online.</li>
+  </ul>
+  <p>You can revoke any permission in your phone's settings at any time. Only the feature that depends on it stops working.</p>
+
+  <h2 id="share">Who data is shared with</h2>
+  <ul>
+    <li><b>Nearby phones:</b> messages and SOS alerts are public and unencrypted. Anyone around you using Najat can see them, and they may be relayed through several phones. Do not send private or sensitive information.</li>
+    <li><b>OpenStreetMap tiles:</b> in "Streets" mode, your phone requests map images from OpenStreetMap servers, which receive your IP address as with any website. The OpenStreetMap Foundation privacy policy applies.</li>
+    <li><b>No one else:</b> we do not sell data, do not share it with advertisers, and never receive it ourselves.</li>
+  </ul>
+
+  <h2 id="delete">Retention and deletion</h2>
+  <p>Data stays on your phone until you delete it. Delete messages from Messaging, then Devices and diagnostics, then Delete saved messages; delete places from the places list on the map; and clear the medical card by emptying its fields. Uninstalling the app deletes all of its data from your phone. We cannot delete messages that have already reached other people's phones.</p>
+
+  <h2 id="kids">Children</h2>
+  <p>The app is meant for the general public, not specifically for children, and it collects no data about anyone.</p>
+
+  <h2>Medical notice</h2>
+  <p>The guide contains general emergency advice based on the recommendations of international first-aid bodies. It does not replace a doctor, a certified first-aid course or instructions from official authorities. In an emergency, call your local emergency number.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If the policy changes, we update this page and the "last updated" date at the top.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>System Developers Information Technology Est.<br>Al Faiha district, Abi Bakr Al Dhafari Street, Al Ruwaidah, Riyadh Region, Saudi Arabia<br>Mobile and WhatsApp: <span class="num">+966 55 291 6108</span></p>
+</main>
+</body>
+</html>

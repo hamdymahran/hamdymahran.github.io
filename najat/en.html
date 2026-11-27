@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Najat | Offline emergency app</title>
+<meta name="description" content="Download Najat free: an emergency guide and tools that work with no internet and no mobile network, for Android.">
+<meta property="og:title" content="Najat: offline emergency guide and tools">
+<meta property="og:description" content="SOS and location over Bluetooth, a first-aid and disaster guide in seven languages, and an offline world map. Free for Android.">
+<meta property="og:image" content="https://hamdymahran.github.io/najat/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="alternate" hreflang="ar" href="https://hamdymahran.github.io/najat/">
+<link rel="alternate" hreflang="en" href="https://hamdymahran.github.io/najat/en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وواضح، صفحة يفتحها شخص قلق يريد التطبيق بسرعة
+   IDEA: لافتة طوارئ؛ زر التحميل هو العنصر الأوضح في الصفحة
+   PICTURE: أيقونة التطبيق كبيرة على حقل أحمر بلون الاستغاثة
+   COLOUR and TYPE: أحمر #e5322d مهيمن في الأعلى، أبيض، حبر #0e0f14، أزرق #1d3fd1 للروابط؛ Readex Pro وArchivo
+   LAYOUT: البطل الأحمر مع زر التحميل، ثم خطوات التثبيت، ثم المزايا والملاحظات */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c10);--ink:light-dark(#0e0f14,#eef0f7);--muted:light-dark(#545a6b,#a3aac0);--line:light-dark(#e3e5ec,#23263a);--soft:light-dark(#f5f6fa,#12141f);--red:#e5322d;--blue:light-dark(#1d3fd1,#7f98ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid #0e0f14;outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+.lat{font-family:"Archivo","Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate}
+.top{background:#0e0f14;color:#fff;padding:12px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top .lang{font-weight:500;letter-spacing:0;font-size:15px}
+.top a{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.06em}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.hero p{font-size:clamp(18px,1.9vw,21px);max-width:44ch;margin:14px 0 0;color:#ffe3e2}
+.dl{display:inline-flex;align-items:center;gap:14px;margin-top:28px;background:#fff;color:#0e0f14;text-decoration:none;border-radius:16px;padding:14px 26px 14px 22px;font-weight:700;font-size:20px;min-height:64px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transition:transform .2s}
+.dl:hover{transform:translateY(-2px)}
+.dl svg{width:30px;height:30px;color:var(--red)}
+.dl small{display:block;font-size:13px;font-weight:400;color:#545a6b}
+.meta{margin-top:14px;font-size:14px;color:#ffd0ce}
+.icon{justify-self:center;width:min(240px,60vw);aspect-ratio:1;border-radius:22%;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.steps li{counter-increment:s;background:var(--soft);border-radius:18px;padding:20px;padding-top:66px;position:relative}
+.steps li::before{content:counter(s);position:absolute;top:18px;inset-inline-start:20px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 17px "Archivo",sans-serif}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--muted);font-size:15.5px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feat{border-top:3px solid var(--red);padding-top:14px}
+.feat b{display:block;font-size:18px}
+.feat span{color:var(--muted);font-size:15.5px}
+.note{background:var(--soft);border-radius:18px;padding:22px;border-inline-start:5px solid #f2a900}
+.note ul{margin:8px 0 0;padding-inline-start:20px}
+.note li{margin:6px 0}
+.hash{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.icon{order:-1;width:140px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.dl{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="top"><a class="lat" href="../en/">HAMDY MAHRAN</a><a class="lang" href="./" lang="ar" hreflang="ar">العربية</a></div>
+
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Najat: emergency guide and tools that work offline</h1>
+      <p>When the network and power go down, Najat sends your SOS and location to nearby phones over Bluetooth, and gives you a first-aid and disaster guide in seven languages and a world map that works offline.</p>
+      <a class="dl" href="najat-3.0.0.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span>Free download for Android<small>Version 3.0.0 · 22.8 MB · APK file</small></span>
+      </a>
+      <div class="meta">Runs on Android 7 and later, on phones and tablets. Download it now while you are online, and install it on your family's phones too.<br>Older device refused to install it? <a href="najat-3.0.0-old-devices.apk" download style="color:inherit;text-decoration:underline">Download the version for older devices</a> (20.6 MB).</div>
+      <div class="meta" style="margin-top:6px">العربية · English · Français · 中文 · Italiano · Español · Português</div>
+    </div>
+    <img class="icon" src="icon.png" alt="Najat app icon">
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How to install</h2>
+    <ol class="steps">
+      <li><b>Download the file</b><span>Tap the download button on your phone or tablet.</span></li>
+      <li><b>Open it</b><span>From the notification after downloading, or from the Files app in your Downloads folder.</span></li>
+      <li><b>Allow the install</b><span>If you see "not allowed from this source", tap Settings, turn on Allow, then go back.</span></li>
+      <li><b>Install and allow access</b><span>Tap Install. On first launch, allow location and Bluetooth access.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>What's inside</h2>
+    <div class="feats">
+      <div class="feat"><b>Press-and-hold SOS</b><span>Sends your GPS location to everyone around you who has Najat, hopping from phone to phone.</span></div>
+      <div class="feat"><b>Nearby messaging</b><span>Messages over Bluetooth and Wi-Fi Direct, with no internet and no SIM.</span></div>
+      <div class="feat"><b>Life-saving guides</b><span>CPR, bleeding, burns, explosions, radiation, chemicals, fire, earthquakes and more. 70+ topics in Arabic, 20 core topics in every language.</span></div>
+      <div class="feat"><b>Offline world map</b><span>Countries, cities and major roads built in and labelled in your language, plus saved meeting points and hospitals.</span></div>
+      <div class="feat"><b>Seven languages</b><span>Arabic, English, French, Chinese, Italian, Spanish and Portuguese, switchable from the top of the app.</span></div>
+      <div class="feat"><b>Your country's emergency numbers</b><span>55+ countries: ambulance, police and fire with one tap.</span></div>
+      <div class="feat"><b>Signals for rescuers</b><span>SOS with the flashlight or the screen, and a Morse code sender.</span></div>
+      <div class="feat"><b>Medical card</b><span>Blood type, allergies and medicines, stored only on your device.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="note">
+      <b>Before you install</b>
+      <ul>
+        <li>Nearby messaging and SOS need Google Play services, so they don't work on recent Huawei phones. The guide, map and flashlight work on every device.</li>
+        <li>Messages are public and unencrypted: anyone nearby using the app can read them. Don't send private information.</li>
+        <li>Messaging only works when people around you have the app installed, so share it with your family and neighbours now.</li>
+        <li>The guide is general advice and does not replace a doctor. In an emergency, call your local emergency number; the app shows it for your country.</li>
+        <li>When the app arrives on Google Play, you may need to remove this version and install the store version.</li>
+      </ul>
+      <p class="hash">File SHA-256: <span class="lat">50bf834391bf716601f0752d92f40dff9d5328e05809810a8b5d2501f7b62a0a</span><br>Older devices version: <span class="lat">6a758e81c5d345ced72fe0a1e685722fed83aea2b148dde7487359712643c5ef</span></p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:22px">
+  <div class="wrap">
+    <span>Designed and developed by <span class="lat">HAMDY MAHRAN</span></span>
+    <a href="privacy-en.html">Privacy policy</a>
+  </div>
+</footer>
+</body>
+</html>
