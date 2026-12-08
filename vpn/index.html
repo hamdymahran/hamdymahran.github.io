@@ -36,7 +36,7 @@
     <h1>HAMDY MAHRAN <span>VPN</span></h1>
     <div class="sub">مجاني • للجوال والتلفزيون </div>
     <div class="btns">
-      <a class="btn" href="https://github.com/hamdymahran/hamdy-vpn/releases/latest/download/hamdy-vpn.apk">⬇ تحميل لأندرويد (APK)</a>
+      <a class="btn" id="dl" href="#" aria-disabled="true" style="opacity:.6;pointer-events:none">⏳ التطبيق قريباً</a>
       <a class="btn alt" href="#tv">📺 التثبيت على التلفزيون</a>
     </div>
   </header>
@@ -68,5 +68,18 @@
 
   <footer><a href="../" style="color:inherit">© Hamdy Mahran — hamdymahran.github.io</a></footer>
 </div>
+<script>
+// Enable the download button only when a release with the APK exists.
+fetch("https://api.github.com/repos/hamdymahran/hamdy-vpn/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(rel => {
+    const a = rel && (rel.assets || []).find(x => x.name.endsWith(".apk"));
+    if (!a) return;
+    const b = document.getElementById("dl");
+    b.href = a.browser_download_url;
+    b.textContent = "⬇ تحميل لأندرويد (APK) — " + rel.tag_name;
+    b.removeAttribute("aria-disabled"); b.style.opacity = ""; b.style.pointerEvents = "";
+  }).catch(() => {});
+</script>
 </body>
 </html>
