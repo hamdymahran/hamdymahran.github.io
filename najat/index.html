@@ -20,12 +20,14 @@
    PICTURE: أيقونة التطبيق كبيرة على حقل أحمر بلون الاستغاثة
    COLOUR and TYPE: أحمر #e5322d مهيمن في الأعلى، أبيض، حبر #0e0f14، أزرق #1d3fd1 للروابط؛ Readex Pro وArchivo
    LAYOUT: البطل الأحمر مع زر التحميل، ثم خطوات التثبيت، ثم المزايا والملاحظات */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c10);--ink:light-dark(#0e0f14,#eef0f7);--muted:light-dark(#545a6b,#a3aac0);--line:light-dark(#e3e5ec,#23263a);--soft:light-dark(#f5f6fa,#12141f);--red:#e5322d;--blue:light-dark(#1d3fd1,#7f98ff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c10);--ink:light-dark(#0e0f14,#eef0f7);--muted:light-dark(#545a6b,#a3aac0);--line:light-dark(#e3e5ec,#23263a);--soft:light-dark(#f5f6fa,#12141f);--red:#c9211d;--blue:light-dark(#1d3fd1,#7f98ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
-a:focus-visible{outline:3px solid #0e0f14;outline-offset:3px}
+a:focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px #0e0f14}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:20;background:#fff;color:#0e0f14;padding:12px 18px;border-radius:8px;font-weight:700}
+.skip:focus{top:8px}
 .wrap{max-width:1040px;margin:0 auto}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
@@ -42,7 +44,7 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
 .dl:hover{transform:translateY(-2px)}
 .dl svg{width:30px;height:30px;color:var(--red)}
 .dl small{display:block;font-size:13px;font-weight:400;color:#545a6b}
-.meta{margin-top:14px;font-size:14px;color:#ffd0ce}
+.meta{margin-top:14px;font-size:14px;color:#ffe3e2}
 .icon{justify-self:center;width:min(240px,60vw);aspect-ratio:1;border-radius:22%;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .steps li{counter-increment:s;background:var(--soft);border-radius:18px;padding:20px;padding-top:66px;position:relative}
@@ -64,7 +66,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 </style>
 </head>
 <body>
-<div class="top"><a class="lat" href="../">HAMDY MAHRAN</a><a class="lang" href="en.html" lang="en" hreflang="en">English</a></div>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="top"><a class="lat" href="../">HAMDY MAHRAN</a><a class="lang" href="en.html" lang="en" hreflang="en">English</a></header>
+<main id="main" tabindex="-1">
 
 <section class="hero band">
   <div class="wrap">
@@ -76,7 +80,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <span>تحميل مجاني لأندرويد<small>الإصدار 3.0.0 · 22.8 ميجا · ملف APK</small></span>
       </a>
       <div class="meta">يعمل على أندرويد 7 وأحدث، للجوال والتاب. حمّله الآن وأنت متصل، وثبّته على هواتف عائلتك.<br>جهازك قديم ورفض التثبيت؟ <a href="najat-3.0.0-old-devices.apk" download style="color:inherit;text-decoration:underline">حمّل نسخة الأجهزة القديمة</a> (20.6 ميجا).</div>
-      <div class="meta lat" lang="en" dir="ltr" style="margin-top:6px">Free offline emergency app · English · Français · 中文 · Italiano · Español · Português</div>
+      <div class="meta lat" lang="en" dir="ltr" style="margin-top:6px">Free offline emergency app · English · <span lang="fr">Français</span> · <span lang="zh">中文</span> · <span lang="it">Italiano</span> · <span lang="es">Español</span> · <span lang="pt">Português</span></div>
     </div>
     <img class="icon" src="icon.png" alt="أيقونة تطبيق نجاة">
   </div>
@@ -125,6 +129,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="band" style="padding-block:22px">
   <div class="wrap">

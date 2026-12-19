@@ -25,7 +25,9 @@
 html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px #0e0f14}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:20;background:#fff;color:#0e0f14;padding:12px 18px;border-radius:8px;font-weight:700}
+.skip:focus{top:8px}
 .lat{font-family:"Archivo","Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
@@ -140,14 +142,14 @@ footer a{color:#fff}
 .card .top{display:flex;align-items:center;justify-content:space-between}
 .card .ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--c);color:#fff}
 .card .ico svg{width:28px;height:28px}
-.card .plat{font-size:13px;font-weight:700;color:var(--c)}
+.card .plat{font-size:13px;font-weight:700;color:light-dark(color-mix(in srgb,var(--c) 55%,#000),color-mix(in srgb,var(--c) 55%,#fff))}
 .card p{color:var(--muted);font-size:15.5px;flex:1}
 .card .chips{justify-content:flex-start}
 .card .chip{background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink)}
 .dlrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:4px}
-.dlbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#e5322d;color:#fff;font-weight:700;text-decoration:none}
+.dlbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#c9211d;color:#fff;font-weight:700;text-decoration:none}
 .dlbtn:hover{filter:brightness(1.08)}
-.card .more{font-size:14px;font-weight:700;color:var(--c)}
+.card .more{font-size:14px;font-weight:700;color:light-dark(color-mix(in srgb,var(--c) 55%,#000),color-mix(in srgb,var(--c) 55%,#fff))}
 .card:first-child{grid-column:span 2}
 .card.sos{grid-column:1/-1;background:linear-gradient(135deg,color-mix(in srgb,#e5322d 10%,var(--bg)),var(--bg) 60%)}
 /* التقنيات */
@@ -155,7 +157,7 @@ footer a{color:#fff}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
 .tile{background:var(--bg);border-radius:16px;padding:18px;border-top:4px solid var(--c);transition:transform .2s}
 .tile:hover{transform:translateY(-3px)}
-.tile b{display:block;font-size:19px;color:var(--c)}
+.tile b{display:block;font-size:19px;color:light-dark(color-mix(in srgb,var(--c) 55%,#000),color-mix(in srgb,var(--c) 55%,#fff))}
 .tile span{color:var(--muted);font-size:14.5px}
 .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px 0 0;padding:0}
 .steps li{counter-increment:s;padding-top:58px;position:relative}
@@ -176,6 +178,7 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">انتقل إلى المحتوى</a>
 <header>
   <div class="wrap">
     <a class="mark lat" href="#top">HAMDY MAHRAN</a>
@@ -190,7 +193,7 @@ footer a{color:#fff}
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="hero band" style="padding-bottom:0">
     <div class="grid-lines" aria-hidden="true"></div>
     <div class="wrap" style="position:relative">
@@ -204,7 +207,7 @@ footer a{color:#fff}
         </div>
       </div>
 
-      <div class="printer" aria-label="إيصال يلخص الأعمال والخبرة">
+      <div class="printer" role="group" aria-label="إيصال يلخص الأعمال والخبرة">
         <div class="slot" aria-hidden="true"></div>
         <div class="receipt">
           <div class="c t lat">HAMDY MAHRAN</div>
@@ -298,11 +301,11 @@ footer a{color:#fff}
       <div>
         <h2>الخدمات</h2>
         <ul class="svc">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>تطبيق Odoo وتخصيصه</b><span>تركيب وترحيل وتعريب وإضافات حسب نشاطك.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>الربط مع الفوترة الإلكترونية ورصد ووصفتي</b><span>تجهيز أنظمتك لمتطلبات الجهات الرسمية.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>جرد الصيدليات</b><span>جرد دقيق للمخزون والصلاحيات بخبرة من داخل القطاع.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>تطبيقات أندرويد بـ Flutter</b><span>تطبيقات تعمل بدون إنترنت وتتصل بالطابعات والأجهزة.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>إدارة الخوادم وأمن الأنظمة</b><span>تشغيل الأنظمة على خوادمك وحمايتها.</span></div></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>تطبيق Odoo وتخصيصه</b><span>تركيب وترحيل وتعريب وإضافات حسب نشاطك.</span></div></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>الربط مع الفوترة الإلكترونية ورصد ووصفتي</b><span>تجهيز أنظمتك لمتطلبات الجهات الرسمية.</span></div></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>جرد الصيدليات</b><span>جرد دقيق للمخزون والصلاحيات بخبرة من داخل القطاع.</span></div></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>تطبيقات أندرويد بـ Flutter</b><span>تطبيقات تعمل بدون إنترنت وتتصل بالطابعات والأجهزة.</span></div></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#1d3fd1" stroke-width="2.2" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg><div><b>إدارة الخوادم وأمن الأنظمة</b><span>تشغيل الأنظمة على خوادمك وحمايتها.</span></div></li>
         </ul>
       </div>
       <div>

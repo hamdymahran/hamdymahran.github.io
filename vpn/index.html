@@ -23,7 +23,7 @@
   .btn.alt { background:transparent; border:2px solid var(--red); }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:24px; }
   .card { background:var(--card); border-radius:14px; padding:22px; }
-  .card h3 { margin-top:0; color:var(--red); }
+  .card h2 { margin-top:0; font-size:1.17em; color:var(--red); }
   ol { padding-right:20px; margin:0; }
   code { background:#0b0d10; padding:2px 8px; border-radius:6px; direction:ltr; display:inline-block; }
   footer { text-align:center; color:var(--muted); margin-top:40px; font-size:.9rem; }
@@ -32,18 +32,18 @@
 <body>
 <div class="wrap">
   <header>
-    <svg class="logo" viewBox="0 0 100 100"><path d="M50 5 L88 18 L85 58 Q78 82 50 95 Q22 82 15 58 L12 18 Z" fill="#d32f2f"/><path d="M33 50 L45 62 L68 38" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="logo" aria-hidden="true" viewBox="0 0 100 100"><path d="M50 5 L88 18 L85 58 Q78 82 50 95 Q22 82 15 58 L12 18 Z" fill="#d32f2f"/><path d="M33 50 L45 62 L68 38" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h1>HAMDY MAHRAN <span>VPN</span></h1>
     <div class="sub">مجاني • للجوال والتلفزيون </div>
     <div class="btns">
-      <a class="btn" id="dl" href="#" aria-disabled="true" style="opacity:.6;pointer-events:none">⏳ التطبيق قريباً</a>
+      <a class="btn" id="dl" role="link" aria-disabled="true" style="opacity:.6;pointer-events:none">⏳ التطبيق قريباً</a>
       <a class="btn alt" href="#tv">📺 التثبيت على التلفزيون</a>
     </div>
   </header>
 
-  <div class="grid">
+  <main class="grid">
     <div class="card">
-      <h3>📱 التثبيت على الجوال</h3>
+      <h2>📱 التثبيت على الجوال</h2>
       <ol>
         <li>اضغط زر التحميل في الأعلى.</li>
         <li>افتح الملف <b>hamdy-vpn.apk</b>.</li>
@@ -52,7 +52,7 @@
       </ol>
     </div>
     <div class="card" id="tv">
-      <h3>📺 التثبيت على Android TV</h3>
+      <h2>📺 التثبيت على Android TV</h2>
       <ol>
         <li>ثبّت تطبيق <b>Downloader</b> من متجر Google Play على التلفزيون.</li>
         <li>اكتب فيه هذا الرابط:<br><code>hamdymahran.github.io/vpn</code></li>
@@ -61,10 +61,10 @@
       </ol>
     </div>
     <div class="card">
-      <h3>🌍 دول متعددة</h3>
+      <h2>🌍 دول متعددة</h2>
       <p>اختر السيرفر والدولة من داخل التطبيق بضغطة واحدة، واتصال مشفّر بتقنية WireGuard السريعة.</p>
     </div>
-  </div>
+  </main>
 
   <footer><a href="../" style="color:inherit">© Hamdy Mahran — hamdymahran.github.io</a></footer>
 </div>
