@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل نظام نقاط البيع — الصيدليات والسوبر ماركت | Hamdy Mahran</title>
+<meta name="description" content="تحميل نظام نقاط البيع والمخزون لويندوز: نسخة الصيدليات ونسخة السوبر ماركت والبقالات — الفاتورة الإلكترونية المرحلة الثانية، رصد، وصفتي، ملصقات الباركود.">
+<meta property="og:title" content="تحميل نظام نقاط البيع — الصيدليات والسوبر ماركت">
+<style>
+  :root { --c:#1d3fd1; --bg:#f4f6fc; --card:#fff; --ink:#0e0f14; --muted:#545a6b; --line:#e3e5ec; }
+  @media (prefers-color-scheme:dark){ :root{ --bg:#090b12; --card:#111527; --ink:#eef0f7; --muted:#a3aac0; --line:#22273a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; }
+  header { background:var(--c); color:#fff; padding:44px 20px 36px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:clamp(26px,4vw,38px); }
+  header p { margin:0; color:#dfe5ff; }
+  .wrap { max-width:1000px; margin:auto; padding:28px 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .card h2 { margin:0 0 6px; font-size:22px; color:var(--c); }
+  @media (prefers-color-scheme:dark){ .card h2{ color:#8fa6ff; } }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:14px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; min-height:50px; padding:0 22px; border-radius:12px; background:var(--c); color:#fff; font-weight:bold; text-decoration:none; }
+  .btn:hover { filter:brightness(1.1); }
+  ul, ol { padding-right:22px; margin:8px 0 0; }
+  code { background:var(--bg); border:1px solid var(--line); padding:1px 8px; border-radius:6px; direction:ltr; display:inline-block; }
+  .note { margin-top:18px; }
+  footer { text-align:center; color:var(--muted); padding:30px 20px; font-size:14px; }
+  a.plain { color:inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>نظام نقاط البيع والمخزون لويندوز</h1>
+  <p>الإصدار 4.2.6 — نسخة محمولة لا تحتاج تثبيت</p>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <article class="card">
+      <h2>نسخة الصيدليات</h2>
+      <div class="meta">ملف ZIP — حوالي 60 ميجابايت — Windows 10 / 11 (64-bit)</div>
+      <a class="btn" href="SystemDevelopers_Pharmacy_v4.2.6.zip" download>⬇ تحميل نسخة الصيدليات</a>
+      <ul>
+        <li>التشغيلات وتواريخ الصلاحية، والوصفات، والأدوية المراقبة</li>
+        <li>الربط مع رصد (SFDA) ووصفتي</li>
+        <li>الفاتورة الإلكترونية — المرحلة الثانية</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>نسخة السوبر ماركت والبقالات</h2>
+      <div class="meta">ملف ZIP — حوالي 60 ميجابايت — Windows 10 / 11 (64-bit)</div>
+      <a class="btn" href="SystemDevelopers_Market_v4.2.6.zip" download>⬇ تحميل نسخة السوبر ماركت</a>
+      <ul>
+        <li>بيع سريع بالباركود والميزان، والعروض ونقاط الولاء</li>
+        <li>ملصقات باركود بالسعر وتاريخ الصلاحية</li>
+        <li>الفاتورة الإلكترونية — المرحلة الثانية</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="card note">
+    <h2>طريقة التشغيل</h2>
+    <ol>
+      <li>حمّل النسخة المناسبة، ثم اضغط عليها بالزر الأيمن ← <b>استخراج الكل</b>، مثلاً إلى <code>C:\SystemDevelopers</code>.</li>
+      <li>شغّل <b>تشغيل_الصيدلية.bat</b> أو <b>تشغيل_السوبر_ماركت.bat</b>.</li>
+      <li>الدخول الأول: <code>admin</code> / <code>admin</code> — غيّر كلمة المرور بعد الدخول.</li>
+      <li>تظهر شاشة التفعيل وفيها <b>رمز الجهاز</b>؛ أرسله لنا لتحصل على مفتاح الترخيص.</li>
+      <li>لعدة نقاط بيع على الشبكة: شغّل <b>setup_main_device.bat</b> على الجهاز الرئيسي مرة واحدة كمسؤول.</li>
+    </ol>
+    <p style="margin-top:12px">إذا ظهر تحذير SmartScreen من ويندوز: اضغط <b>مزيد من المعلومات ← تشغيل على أي حال</b>.</p>
+  </div>
+
+  <div class="card note">
+    <h2>الترخيص والدعم</h2>
+    <p>البرنامج يحتاج مفتاح ترخيص للتشغيل الكامل. للطلب والتفعيل والدعم الفني: <a class="plain" href="https://wa.me/966552916108" dir="ltr">+966 55 291 6108</a></p>
+  </div>
+</div>
+<footer><a class="plain" href="../">© Hamdy Mahran — hamdymahran.github.io</a></footer>
+</body>
+</html>
